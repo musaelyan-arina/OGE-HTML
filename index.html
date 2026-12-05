@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#FAF8F4" name="theme-color" />
+    <title>Вариант 1 </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body><svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0"
+        xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <symbol id="ico-paw" viewbox="0 0 24 24">
+                <path
+                    d="M12.2 11.2c-1.5 0-3.2 1.7-4.9 3.7-2.1 2.4-1.3 5.4 1.6 5.4 1.4 0 2.5-.7 3.3-1.1.8.4 1.9 1.1 3.2 1.1 3 0 3.8-3 1.6-5.5-1.8-2-3.6-3.6-4.8-3.6Z">
+                </path>
+                <ellipse cx="5" cy="9" rx="1.65" ry="2.3" transform="rotate(-24 5 9)"></ellipse>
+                <ellipse cx="9.4" cy="5.9" rx="1.65" ry="2.3" transform="rotate(-12 9.4 5.9)"></ellipse>
+                <ellipse cx="14.7" cy="5.9" rx="1.65" ry="2.3" transform="rotate(12 14.7 5.9)"></ellipse>
+                <ellipse cx="19" cy="9" rx="1.65" ry="2.3" transform="rotate(24 19 9)"></ellipse>
+            </symbol>
+            <symbol id="ico-headphones" viewbox="0 0 24 24">
+                <path d="M4 14v-2a8 8 0 0 1 16 0v2"></path>
+                <path d="M4 14h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"></path>
+            </symbol>
+            <symbol id="ico-book" viewbox="0 0 24 24">
+                <path d="M12 5c-2.6-1.7-6-1.9-10-1v14c4.3-1 7.6-.6 10 1.2C14.4 17.4 17.7 17 22 18V4c-4-.9-7.4-.7-10 1Z">
+                </path>
+                <path d="M12 5v14"></path>
+            </symbol>
+            <symbol id="ico-puzzle" viewbox="0 0 24 24">
+                <path
+                    d="M9 3h6v4a2 2 0 1 0 4 0h2v5h-3a2 2 0 1 0 0 4h3v5h-7v-3a2 2 0 1 0-4 0v3H3v-6h3a2 2 0 1 0 0-4H3V5h6V3Z">
+                </path>
+            </symbol>
+            <symbol id="ico-pen" viewbox="0 0 24 24">
+                <path d="M4 19.3 5 15l10.3-10.3 4 4L9 19l-5 1 .3-.7ZM13.8 6l4 4"></path>
+                <path d="M18.2 2.8a2 2 0 0 1 2.9 0 2 2 0 0 1 0 2.8l-2 2-4-4 2-2Z"></path>
+            </symbol>
+            <symbol id="ico-mic" viewbox="0 0 24 24">
+                <rect height="13" rx="3" width="6" x="9" y="2"></rect>
+                <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V22m-4 0h8"></path>
+            </symbol>
+            <symbol id="ico-save" viewbox="0 0 24 24">
+                <path d="M4 4h12l4 4v12H4V4Z"></path>
+                <path d="M7 4v7h10V5M8 20v-6h8v6"></path>
+            </symbol>
+            <symbol id="ico-check" viewbox="0 0 24 24">
+                <path d="m4 12 5.5 5.5L20 6"></path>
+            </symbol>
+            <symbol id="ico-clock" viewbox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v6l4 2"></path>
+            </symbol>
+        </defs>
+    </svg>
+    <div class="app">
+        <aside aria-label="Навигация" class="sidebar"><button aria-label="На главную" class="brand"
+                data-route="home"><span class="brand-lockup"><img alt="" aria-hidden="true" class="brand-badge"
+                        src="assets/logo.jpg" /><span class="brand-line"> </span></span></button>
+            <nav class="nav-group"><button class="nav-btn" data-route="home"><svg class="icon">
+                        <use href="#ico-paw"></use>
+                    </svg><span>Вариант 1</span></button>
+                <div class="nav-group-title">ОГЭ · полный вариант</div><button class="nav-btn"
+                    data-route="listening"><svg class="icon">
+                        <use href="#ico-headphones"></use>
+                    </svg><span>Аудирование</span></button><button class="nav-btn" data-route="reading"><svg
+                        class="icon">
+                        <use href="#ico-book"></use>
+                    </svg><span>Чтение</span></button><button class="nav-btn" data-route="grammar"><svg class="icon">
+                        <use href="#ico-puzzle"></use>
+                    </svg><span>Грамматика и лексика</span></button><button class="nav-btn" data-route="writing"><svg
+                        class="icon">
+                        <use href="#ico-pen"></use>
+                    </svg><span>Письмо</span></button><button class="nav-btn" data-route="speaking"><svg class="icon">
+                        <use href="#ico-mic"></use>
+                    </svg><span>Устная часть</span></button>
+            </nav>
+            <section class="sidebar-progress">
+                <div class="side-progress-top">Результат</div>
+                <div class="side-progress-row">
+                    <div class="progress-ring" style="--pc:0"><span id="pct">0%</span></div>
+                    <div class="progress-description"><strong><span id="done">0</span> / 11</strong>заданий оценено
+                    </div>
+                </div><button class="btn btn-muted btn-small" id="exportBtn" style="margin-top:15px;width:100%"
+                    type="button"><svg class="icon">
+                        <use href="#ico-save"></use>
+                    </svg> Скачать результаты</button>
+            </section>
+            <div class="side-footer">OFFLINE · БЕЗ РЕГИСТРАЦИИ</div>
+        </aside>
+        <div class="mainwrap">
+            <header class="mobile-top"><button class="mobile-logo" data-route="home"><img alt=""
+                        class="mobile-brand-badge" src="assets/logo.png" /><span>Pawsitive OGE |
+                        Nepomilueva</span></button>
+                <nav class="mobile-nav"><button aria-label="Аудирование" data-route="listening"><svg class="icon">
+                            <use href="#ico-headphones"></use>
+                        </svg></button><button aria-label="Чтение" data-route="reading"><svg class="icon">
+                            <use href="#ico-book"></use>
+                        </svg></button><button aria-label="Грамматика и лексика" data-route="grammar"><svg class="icon">
+                            <use href="#ico-puzzle"></use>
+                        </svg></button><button aria-label="Письмо" data-route="writing"><svg class="icon">
+                            <use href="#ico-pen"></use>
+                        </svg></button><button aria-label="Устная часть" data-route="speaking"><svg class="icon">
+                            <use href="#ico-mic"></use>
+                        </svg></button></nav>
+            </header>
+            <main class="content" id="content" tabindex="-1">
+                <section class="page is-active" data-page="home">
+                    <h1 class="home-title">Вариант 1</h1>
+                    <div class="summary">
+                        <section class="summary-section" style="--accent:var(--listen)">
+                            <div class="summary-head">
+                                <h2>Аудирование</h2><strong data-section-score="listen">—</strong>
+                            </div>
+                            <div class="summary-rows">
+                                <div class="summary-row"><button data-focus="listen14" data-route="listening"
+                                        type="button">Задания 1–4</button><small>максимум 4</small><span
+                                        class="score-chip" data-max="4" data-score="listen14">—/4</span></div>
+                                <div class="summary-row"><button data-focus="listen5" data-route="listening"
+                                        type="button">Задание 5</button><small>максимум 5</small><span
+                                        class="score-chip" data-max="5" data-score="listen5">—/5</span></div>
+                                <div class="summary-row"><button data-focus="listen611" data-route="listening"
+                                        type="button">Задания 6–11</button><small>максимум 6</small><span
+                                        class="score-chip" data-max="6" data-score="listen611">—/6</span></div>
+                            </div>
+                        </section>
+                        <section class="summary-section" style="--accent:var(--forest)">
+                            <div class="summary-head">
+                                <h2>Чтение</h2><strong data-section-score="reading">—</strong>
+                            </div>
+                            <div class="summary-rows">
+                                <div class="summary-row"><button data-focus="read12" data-route="reading"
+                                        type="button">Задание 12</button><small>максимум 6</small><span
+                                        class="score-chip" data-max="6" data-score="read12">—/6</span></div>
+                                <div class="summary-row"><button data-focus="read1319" data-route="reading"
+                                        type="button">Задания 13–19</button><small>максимум 7</small><span
+                                        class="score-chip" data-max="7" data-score="read1319">—/7</span></div>
+                            </div>
+                        </section>
+                        <section class="summary-section" style="--accent:var(--mustard)">
+                            <div class="summary-head">
+                                <h2>Грамматика и лексика</h2><strong data-section-score="grammar">—</strong>
+                            </div>
+                            <div class="summary-rows">
+                                <div class="summary-row"><button data-focus="gram2028" data-route="grammar"
+                                        type="button">Задания 20–28</button><small>максимум 9</small><span
+                                        class="score-chip" data-max="9" data-score="gram2028">—/9</span></div>
+                                <div class="summary-row"><button data-focus="lex2934" data-route="grammar"
+                                        type="button">Задания 29–34</button><small>максимум 6</small><span
+                                        class="score-chip" data-max="6" data-score="lex2934">—/6</span></div>
+                            </div>
+                        </section>
+                        <section class="summary-section" style="--accent:var(--terra)">
+                            <div class="summary-head">
+                                <h2>Письмо</h2><strong data-section-score="writing">—</strong>
+                            </div>
+                            <div class="summary-rows">
+                                <div class="summary-row"><button data-focus="writing35" data-route="writing"
+                                        type="button">Задание 35</button><small>максимум 10</small><span
+                                        class="score-chip" data-max="10" data-score="writing35">—/10</span></div>
+                            </div>
+                        </section>
+                        <section class="summary-section" style="--accent:var(--plum)">
+                            <div class="summary-head">
+                                <h2>Устная часть</h2><strong data-section-score="speaking">—</strong>
+                            </div>
+                            <div class="summary-rows">
+                                <div class="summary-row"><button data-focus="speak1" data-route="speaking"
+                                        type="button">Задание 1</button><small>максимум 2</small><span
+                                        class="score-chip" data-max="2" data-score="speak1">—/2</span></div>
+                                <div class="summary-row"><button data-focus="speak2" data-route="speaking"
+                                        type="button">Задание 2</button><small>максимум 6</small><span
+                                        class="score-chip" data-max="6" data-score="speak2">—/6</span></div>
+                                <div class="summary-row"><button data-focus="speak3" data-route="speaking"
+                                        type="button">Задание 3</button><small>максимум 7</small><span
+                                        class="score-chip" data-max="7" data-score="speak3">—/7</span></div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="total-card"><span>Общий балл</span><strong id="totalScore">0/68</strong></div>
+                    <div class="total-note" id="totalNote">Развёрнутые ответы по письму и говорению учитываются после
+                        выставления баллов экспертом.</div>
+                </section>
+                <section class="page task-page" data-page="listening"
+                    style="--accent:var(--listen);--accent-deep:var(--listen-deep)">
+                    <div class="section-title">
+                        <div class="section-kicker">Раздел 1</div>
+                        <h1>Аудирование</h1>
+                        <p>Задания 1–11 · максимум 15 баллов</p>
+                    </div>
+                    <div class="audio-player"><strong>Аудиозапись Варианта 1</strong><audio controls=""
+                            controlslist="nodownload noplaybackrate" preload="metadata"
+                            src="assets/listening.mp3"></audio>
+                        <p class="audio-source-note">Все паузы и повторные прослушивания уже включены в запись.</p>
+                    </div>
+                    <div class="panel" id="listen14">
+                        <h2>Задания 1–4</h2>
+                        <div class="instruction">Вы услышите четыре коротких текста, обозначенных буквами А, B, C, D. В
+                            заданиях 1–4 выберите цифру 1, 2 или 3. Запись прозвучит дважды.</div>
+                        <div data-group="listen14">
+                            <div class="question-block" data-item="1">
+                                <p class="question-title"><span class="qnum">1</span> The hiking instructor advises the
+                                    hikers on ...</p>
+                                <div class="options"><label class="option"><input name="q1" type="radio" value="1" />
+                                        <span>1) how to cook food on a fire.</span></label><label class="option"><input
+                                            name="q1" type="radio" value="2" /> <span>2) what to wear on the hiking
+                                            trip.</span></label><label class="option"><input name="q1" type="radio"
+                                            value="3" /> <span>3) how to find the way through the forest.</span></label>
+                                </div>
+                                <div class="feedback" data-feedback="1"></div>
+                            </div>
+                            <div class="question-block" data-item="2">
+                                <p class="question-title"><span class="qnum">2</span> What present does Mary suggest
+                                    buying for their mother?</p>
+                                <div class="options"><label class="option"><input name="q2" type="radio" value="1" />
+                                        <span>1) A pot plant.</span></label><label class="option"><input name="q2"
+                                            type="radio" value="2" /> <span>2) An umbrella.</span></label><label
+                                        class="option"><input name="q2" type="radio" value="3" /> <span>3) A cherry
+                                            cake.</span></label></div>
+                                <div class="feedback" data-feedback="2"></div>
+                            </div>
+                            <div class="question-block" data-item="3">
+                                <p class="question-title"><span class="qnum">3</span> Nancy doesn’t want to participate
+                                    in the family business because ...</p>
+                                <div class="options"><label class="option"><input name="q3" type="radio" value="1" />
+                                        <span>1) she is allergic to cats.</span></label><label class="option"><input
+                                            name="q3" type="radio" value="2" /> <span>2) she doesn’t like
+                                            animals.</span></label><label class="option"><input name="q3" type="radio"
+                                            value="3" /> <span>3) she’s chosen another profession.</span></label></div>
+                                <div class="feedback" data-feedback="3"></div>
+                            </div>
+                            <div class="question-block" data-item="4">
+                                <p class="question-title"><span class="qnum">4</span> What are Alice and Ron going to
+                                    have for lunch?</p>
+                                <div class="options"><label class="option"><input name="q4" type="radio" value="1" />
+                                        <span>1) Pancakes.</span></label><label class="option"><input name="q4"
+                                            type="radio" value="2" /> <span>2) Spaghetti.</span></label><label
+                                        class="option"><input name="q4" type="radio" value="3" /> <span>3)
+                                            Sandwiches.</span></label></div>
+                                <div class="feedback" data-feedback="4"></div>
+                            </div>
+                            <div class="exercise-tools"><span>Максимум: 4 балла</span><button class="btn check-btn"
+                                    data-check="listen14">Проверить задание</button></div>
+                            <div class="score-box" data-result="listen14" hidden=""></div>
+                        </div>
+                    </div>
+                    <div class="panel" id="listen5">
+                        <h2>Задание 5</h2>
+                        <div class="instruction">Подберите к каждому высказыванию A–E соответствующую рубрику 1–6.
+                            Используйте каждую рубрику только один раз. Одна рубрика лишняя.</div>
+                        <ol class="questions-list">
+                            <li>I avoid these kinds of films</li>
+                            <li>I choose wisely</li>
+                            <li>I dislike cinemas</li>
+                            <li>I find cinemas expensive</li>
+                            <li>I learn from these films</li>
+                            <li>I recommend this film</li>
+                        </ol>
+                        <div data-group="listen5">
+                            <table class="match-table">
+                                <thead>
+                                    <tr>
+                                        <th>Говорящий</th>
+                                        <th>Рубрика</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-item="A">
+                                        <td>A</td>
+                                        <td><select data-answer="A">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="A"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="B">
+                                        <td>B</td>
+                                        <td><select data-answer="B">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="B"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="C">
+                                        <td>C</td>
+                                        <td><select data-answer="C">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="C"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="D">
+                                        <td>D</td>
+                                        <td><select data-answer="D">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="D"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="E">
+                                        <td>E</td>
+                                        <td><select data-answer="E">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="E"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="exercise-tools"><span>Максимум: 5 баллов</span><button class="btn check-btn"
+                                    data-check="listen5">Проверить задание</button></div>
+                            <div class="score-box" data-result="listen5" hidden=""></div>
+                        </div>
+                    </div>
+                    <div class="panel" id="listen611">
+                        <h2>Задания 6–11</h2>
+                        <div class="instruction">Прослушайте интервью и занесите данные в таблицу. Впишите не более
+                            одного слова без артикля из прозвучавшего текста. Числа записывайте буквами.</div>
+                        <div class="short-grid" data-group="listen611"><label>Current job</label>
+                            <div data-item="6"><input autocomplete="off" class="short-input" data-answer="6"
+                                    spellcheck="false" />
+                                <div class="feedback" data-feedback="6"></div>
+                            </div><label>Number of jobs he/she has done</label>
+                            <div data-item="7"><input autocomplete="off" class="short-input" data-answer="7"
+                                    spellcheck="false" />
+                                <div class="feedback" data-feedback="7"></div>
+                            </div><label>The foreign language he/she speaks</label>
+                            <div data-item="8"><input autocomplete="off" class="short-input" data-answer="8"
+                                    spellcheck="false" />
+                                <div class="feedback" data-feedback="8"></div>
+                            </div><label>Hobby</label>
+                            <div data-item="9"><input autocomplete="off" class="short-input" data-answer="9"
+                                    spellcheck="false" />
+                                <div class="feedback" data-feedback="9"></div>
+                            </div><label>The musical instrument he/she plays</label>
+                            <div data-item="10"><input autocomplete="off" class="short-input" data-answer="10"
+                                    spellcheck="false" />
+                                <div class="feedback" data-feedback="10"></div>
+                            </div><label>Regular sports activity</label>
+                            <div data-item="11"><input autocomplete="off" class="short-input" data-answer="11"
+                                    spellcheck="false" />
+                                <div class="feedback" data-feedback="11"></div>
+                            </div>
+                        </div>
+                        <div class="exercise-tools"><span>Максимум: 6 баллов</span><button class="btn check-btn"
+                                data-check="listen611">Проверить задание</button></div>
+                        <div class="score-box" data-result="listen611" hidden=""></div>
+                    </div>
+                </section>
+                <section class="page task-page" data-page="reading"
+                    style="--accent:var(--forest);--accent-deep:var(--forest-deep)">
+                    <div class="section-title">
+                        <div class="section-kicker">Раздел 2</div>
+                        <h1>Чтение</h1>
+                        <p>Задания 12–19 · максимум 13 баллов</p>
+                    </div>
+                    <div class="panel" id="read12">
+                        <h2>Задание 12</h2>
+                        <div class="instruction">Определите, в каком из текстов A–F содержатся ответы на вопросы 1–7.
+                            Один вопрос останется без ответа.</div>
+                        <ol class="questions-list">
+                            <li>What nature-friendly ideas started a new branch in the tourism business?</li>
+                            <li>What means of transport is the most popular with tourists?</li>
+                            <li>Why can tourism be dangerous to nature?</li>
+                            <li>What are the reasons that make people go on a trip?</li>
+                            <li>What kind of tourism is getting popular with elderly people?</li>
+                            <li>Why does travelling make people smarter?</li>
+                            <li>What are the ways to save money while travelling?</li>
+                        </ol>
+                        <div class="falk-grid">
+                            <div class="falk-card"><b>A</b>
+                                <p>Tourism has become a popular activity. Indeed, nowadays people travel more, and
+                                    further, than they used to. The main reasons for tourism are: recreation, leisure
+                                    and business. When travelling for recreation, people want to escape their stressful
+                                    daily routine and to relax. Beach holidays are an example of such tourism. Business
+                                    trips involve going to a distant place in order to settle business issues.</p>
+                            </div>
+                            <div class="falk-card"><b>B</b>
+                                <p>Whether on a business trip or on a honeymoon, people want to explore the place they
+                                    are in. They go on excursions, try new activities like diving or mountain climbing
+                                    and learn about the historical background of the place and its cultural
+                                    peculiarities. Sometimes they find out amazing facts about people and places and
+                                    about themselves too! In fact, when people travel, they broaden their horizons.</p>
+                            </div>
+                            <div class="falk-card"><b>C</b>
+                                <p>A new branch of tourism is ecotourism. It involves visiting relatively untouched
+                                    places in remote areas. Ecotourism is often misinterpreted as any form of tourism
+                                    involving wildlife – but it’s completely different from jungle tourism or safari.
+                                    Eco-tourists are against disturbing the environment; even taking photos is not
+                                    recommended. Take only memories and leave only footprints is a very popular slogan
+                                    for them.</p>
+                            </div>
+                            <div class="falk-card"><b>D</b>
+                                <p>By educational tourism, most people mean different versions of Learn and Travel
+                                    Programmes for students. But it’s not only for the young and brave. Lots of training
+                                    and educational programmes for adults are offered in different corners of the world.
+                                    Retired people participate in these programmes too. They gladly enroll on overseas
+                                    courses ranging from gardening and design to computer skills and programming.</p>
+                            </div>
+                            <div class="falk-card"><b>E</b>
+                                <p>If possible, consider means of transport other than the plane. Rapidly increasing
+                                    numbers of flights have put the environment in danger. Planes pollute the air, which
+                                    results in global warming. In fact, tourism is not harmless fun as many may think:
+                                    new airports and tourist infrastructure, pollution and crowds of noisy tourists make
+                                    wild animals migrate, which may decrease their population or even make them extinct.
+                                </p>
+                            </div>
+                            <div class="falk-card"><b>F</b>
+                                <p>With all its benefits, travelling is still a very expensive activity and may not fit
+                                    every budget. To reduce the costs, avoid travelling in high season when flight
+                                    tickets and hotels are overpriced. Remember that, along with expensive destinations,
+                                    there are less prestigious but even more interesting places. When planning a trip,
+                                    find out about low-cost airlines, discounts and special offers.</p>
+                            </div>
+                        </div>
+                        <div data-group="read12">
+                            <table class="match-table">
+                                <thead>
+                                    <tr>
+                                        <th>Текст</th>
+                                        <th>Вопрос</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-item="A">
+                                        <td>A</td>
+                                        <td><select data-answer="A">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                                <option>7</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="A"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="B">
+                                        <td>B</td>
+                                        <td><select data-answer="B">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                                <option>7</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="B"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="C">
+                                        <td>C</td>
+                                        <td><select data-answer="C">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                                <option>7</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="C"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="D">
+                                        <td>D</td>
+                                        <td><select data-answer="D">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                                <option>7</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="D"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="E">
+                                        <td>E</td>
+                                        <td><select data-answer="E">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                                <option>7</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="E"></div>
+                                        </td>
+                                    </tr>
+                                    <tr data-item="F">
+                                        <td>F</td>
+                                        <td><select data-answer="F">
+                                                <option value="">—</option>
+                                                <option>1</option>
+                                                <option>2</option>
+                                                <option>3</option>
+                                                <option>4</option>
+                                                <option>5</option>
+                                                <option>6</option>
+                                                <option>7</option>
+                                            </select>
+                                            <div class="feedback" data-feedback="F"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="exercise-tools"><span>Максимум: 6 баллов</span><button class="btn check-btn"
+                                    data-check="read12">Проверить задание</button></div>
+                            <div class="score-box" data-result="read12" hidden=""></div>
+                        </div>
+                    </div>
+                    <div class="panel" id="read1319">
+                        <h2>Задания 13–19</h2>
+                        <div class="instruction">Прочитайте текст. Для утверждений 13–19 выберите: 1 — True, 2 — False,
+                            3 — Not stated.</div>
+                        <h3>The Owl</h3>
+                        <div class="reading-prose">Joan Harrison was walking along the street. She was shy and always
+                            felt lonely and upset. Joan worked as a secretary in an office in the city centre. It was
+                            lunch time and she went out to get some air. She was looking absently at the shop-windows
+                            when she saw a brown wooden owl in one of them. Suddenly Joan stopped. Joan was totally
+                            indifferent to birds and she had never understood people who collected useless statues. But
+                            for some reason she could not take her eyes off the owl. The wooden owl drew Joan to itself.
+
+                            Joan decided to buy the owl. She earned a little, just to pay for her room and food. She
+                            couldn’t afford new clothes. Even a ticket to the cinema was a heavy expense for her. But
+                            this time Joan was sure that she had to buy the wooden owl. Joan opened the door of the
+                            shop. She asked the shop assistant about the price of the wooden owl. It was fifty pounds.
+                            Joan understood that it was sheer madness to buy such an expensive wooden bird. But she did
+                            it without any hesitation.
+
+                            The next morning she left her house in a very good mood. Now, having the owl at home, Joan
+                            made it a habit to say good-bye and touch the owl’s head before leaving. Amazingly, after
+                            this simple gesture she was cheerful and energetic the whole day. One morning, when patting
+                            the owl on the head, Joan remembered her wish to join the evening pottery class at college.
+                            She had often thought about it but always changed her mind at the last moment. Now she
+                            decided to fulfill her wish.
+
+                            At the pottery class Joan achieved considerable results. Her teacher said she had a unique
+                            style. Nobody knew that she worked hard at home. Under the owl’s observation Joan
+                            experimented with forms and colours. Once she took part in the students’ show at the
+                            college, and the Museum of Arts asked her to sell her works for two thousand pounds. The sum
+                            covered all her debts and she could afford to buy a new dress and shoes and even more.
+
+                            The next step was the annual National Art Festival, at which a secretary, Joan Harrison,
+                            presented her personal exhibition. Her fame and income were growing. Joan left her office
+                            and became a potter. A year later she and the art director of the museum were happily
+                            married. They moved to a large country house and now Joan had her own pottery.
+
+                            Joan took the lucky owl with her. It took its honorary place in the large living room. In
+                            her last years she often remembered the shop where she had bought the owl, her evening
+                            classes and her first steps in pottery. Joan was so proud of the owl that each piece of her
+                            pottery had a picture of the owl on it. Lots of famous artists and important people visited
+                            Joan and her husband, but Joan never gave her owl to anybody until her dying day.</div>
+                        <div data-group="read1319" style="margin-top:20px">
+                            <div class="question-block" data-item="13">
+                                <p class="question-title"><span class="qnum">13</span> Joan collected small statues of
+                                    birds.</p>
+                                <div class="options"><label class="option"><input name="q13" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q13" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q13" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="13"></div>
+                            </div>
+                            <div class="question-block" data-item="14">
+                                <p class="question-title"><span class="qnum">14</span> Joan had a well-paid job.</p>
+                                <div class="options"><label class="option"><input name="q14" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q14" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q14" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="14"></div>
+                            </div>
+                            <div class="question-block" data-item="15">
+                                <p class="question-title"><span class="qnum">15</span> The wooden owl improved Joan’s
+                                    mood.</p>
+                                <div class="options"><label class="option"><input name="q15" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q15" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q15" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="15"></div>
+                            </div>
+                            <div class="question-block" data-item="16">
+                                <p class="question-title"><span class="qnum">16</span> Joan joined the pottery class
+                                    because of her friends’ advice.</p>
+                                <div class="options"><label class="option"><input name="q16" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q16" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q16" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="16"></div>
+                            </div>
+                            <div class="question-block" data-item="17">
+                                <p class="question-title"><span class="qnum">17</span> Joan successfully participated in
+                                    art exhibitions.</p>
+                                <div class="options"><label class="option"><input name="q17" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q17" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q17" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="17"></div>
+                            </div>
+                            <div class="question-block" data-item="18">
+                                <p class="question-title"><span class="qnum">18</span> There was an image of the owl on
+                                    Joan’s every work.</p>
+                                <div class="options"><label class="option"><input name="q18" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q18" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q18" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="18"></div>
+                            </div>
+                            <div class="question-block" data-item="19">
+                                <p class="question-title"><span class="qnum">19</span> After Joan’s death the wooden owl
+                                    disappeared from her house.</p>
+                                <div class="options"><label class="option"><input name="q19" type="radio"
+                                            value="1" /><span>1) True</span></label><label class="option"><input
+                                            name="q19" type="radio" value="2" /><span>2) False</span></label><label
+                                        class="option"><input name="q19" type="radio" value="3" /><span>3) Not
+                                            stated</span></label></div>
+                                <div class="feedback" data-feedback="19"></div>
+                            </div>
+                            <div class="exercise-tools"><span>Максимум: 7 баллов</span><button class="btn check-btn"
+                                    data-check="read1319">Проверить задание</button></div>
+                            <div class="score-box" data-result="read1319" hidden=""></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="page task-page" data-page="grammar"
+                    style="--accent:var(--mustard);--accent-deep:var(--mustard-deep)">
+                    <div class="section-title">
+                        <div class="section-kicker">Раздел 3</div>
+                        <h1>Грамматика и лексика</h1>
+                        <p>Задания 20–34 · максимум 15 баллов</p>
+                    </div>
+                    <div class="panel" id="gram2028">
+                        <h2>Задания 20–28</h2>
+                        <div class="instruction">Преобразуйте слова, напечатанные заглавными буквами, так, чтобы они
+                            грамматически соответствовали содержанию текста.</div>
+                        <div class="cloze" data-group="gram2028">
+                            <div class="cloze-row" data-item="20">
+                                <div class="cloze-num">20</div>
+                                <div>It was late at night but the light was on in Ted’s room. When I <input
+                                        autocomplete="off" data-answer="20" spellcheck="false" /> in, he didn’t even
+                                    turn to me.<div class="feedback" data-feedback="20"></div>
+                                </div>
+                                <div class="cloze-source">COME</div>
+                            </div>
+                            <div class="cloze-row" data-item="21">
+                                <div class="cloze-num">21</div>
+                                <div>I looked at his monitor and realized that he <input autocomplete="off"
+                                        data-answer="21" spellcheck="false" /> the Internet for job vacancies.<div
+                                        class="feedback" data-feedback="21"></div>
+                                </div>
+                                <div class="cloze-source">SURF</div>
+                            </div>
+                            <div class="cloze-row" data-item="22">
+                                <div class="cloze-num">22</div>
+                                <div>“Why do you need a job?” I asked. “You <input autocomplete="off" data-answer="22"
+                                        spellcheck="false" /> by Mr. Green only a week ago as far as I remember.”<div
+                                        class="feedback" data-feedback="22"></div>
+                                </div>
+                                <div class="cloze-source">EMPLOY</div>
+                            </div>
+                            <div class="cloze-row" data-item="23">
+                                <div class="cloze-num">23</div>
+                                <div>“Yes, I was. I got a job of a waiter in his restaurant. But I <input
+                                        autocomplete="off" data-answer="23" spellcheck="false" /> that job already. They
+                                    said I was rude to a client.”<div class="feedback" data-feedback="23"></div>
+                                </div>
+                                <div class="cloze-source">LOSE</div>
+                            </div>
+                            <div class="cloze-row" data-item="24">
+                                <div class="cloze-num">24</div>
+                                <div>“Were you?” I was surprised since Ted was the <input autocomplete="off"
+                                        data-answer="24" spellcheck="false" /> and tolerant person I’d ever met.<div
+                                        class="feedback" data-feedback="24"></div>
+                                </div>
+                                <div class="cloze-source">PATIENT</div>
+                            </div>
+                            <div class="cloze-row" data-item="25">
+                                <div class="cloze-num">25</div>
+                                <div>“Yes, it was probably rude of <input autocomplete="off" data-answer="25"
+                                        spellcheck="false" /> to tell those ladies that I wouldn’t bring them anything
+                                    else. Just imagine – they had changed their order three times!<div class="feedback"
+                                        data-feedback="25"></div>
+                                </div>
+                                <div class="cloze-source">I</div>
+                            </div>
+                            <div class="cloze-row" data-item="26">
+                                <div class="cloze-num">26</div>
+                                <div>Each time they tried a dish, they <input autocomplete="off" data-answer="26"
+                                        spellcheck="false" /> it.<div class="feedback" data-feedback="26"></div>
+                                </div>
+                                <div class="cloze-source">NOT LIKE</div>
+                            </div>
+                            <div class="cloze-row" data-item="27">
+                                <div class="cloze-num">27</div>
+                                <div>When they said that for the <input autocomplete="off" data-answer="27"
+                                        spellcheck="false" /> time, I lost control.<div class="feedback"
+                                        data-feedback="27"></div>
+                                </div>
+                                <div class="cloze-source">FOUR</div>
+                            </div>
+                            <div class="cloze-row" data-item="28">
+                                <div class="cloze-num">28</div>
+                                <div>One of the <input autocomplete="off" data-answer="28" spellcheck="false" /> called
+                                    for the manager and complained.” Ted nervously turned back to his computer. “I
+                                    didn’t like that job anyway.”<div class="feedback" data-feedback="28"></div>
+                                </div>
+                                <div class="cloze-source">WOMAN</div>
+                            </div>
+                        </div>
+                        <div class="exercise-tools"><span>Максимум: 9 баллов</span><button class="btn check-btn"
+                                data-check="gram2028">Проверить задание</button></div>
+                        <div class="score-box" data-result="gram2028" hidden=""></div>
+                    </div>
+                    <div class="panel" id="lex2934">
+                        <h2>Задания 29–34</h2>
+                        <div class="instruction">Преобразуйте слова, напечатанные заглавными буквами, так, чтобы они
+                            грамматически и лексически соответствовали содержанию текста.</div>
+                        <div class="cloze" data-group="lex2934">
+                            <div class="cloze-row" data-item="29">
+                                <div class="cloze-num">29</div>
+                                <div>The Grand National is a horse race which is held every year in Liverpool. This
+                                    <input autocomplete="off" data-answer="29" spellcheck="false" /> involves a
+                                    four-mile race, during which the horses have to go over 30 fences.<div
+                                        class="feedback" data-feedback="29"></div>
+                                </div>
+                                <div class="cloze-source">COMPETE</div>
+                            </div>
+                            <div class="cloze-row" data-item="30">
+                                <div class="cloze-num">30</div>
+                                <div>The most <input autocomplete="off" data-answer="30" spellcheck="false" /> horse in
+                                    the Grand National was called 'Red Rum'.<div class="feedback" data-feedback="30">
+                                    </div>
+                                </div>
+                                <div class="cloze-source">FAME</div>
+                            </div>
+                            <div class="cloze-row" data-item="31">
+                                <div class="cloze-num">31</div>
+                                <div>He was the <input autocomplete="off" data-answer="31" spellcheck="false" /> of the
+                                    race three times during the 1970s.<div class="feedback" data-feedback="31"></div>
+                                </div>
+                                <div class="cloze-source">WIN</div>
+                            </div>
+                            <div class="cloze-row" data-item="32">
+                                <div class="cloze-num">32</div>
+                                <div>The race is not only a sporting event but a <input autocomplete="off"
+                                        data-answer="32" spellcheck="false" /> social event too.<div class="feedback"
+                                        data-feedback="32"></div>
+                                </div>
+                                <div class="cloze-source">FASHION</div>
+                            </div>
+                            <div class="cloze-row" data-item="33">
+                                <div class="cloze-num">33</div>
+                                <div>Men and women wear beautiful clothes, and the tickets to the race are very <input
+                                        autocomplete="off" data-answer="33" spellcheck="false" /> .<div class="feedback"
+                                        data-feedback="33"></div>
+                                </div>
+                                <div class="cloze-source">EXPENSE</div>
+                            </div>
+                            <div class="cloze-row" data-item="34">
+                                <div class="cloze-num">34</div>
+                                <div>The Grand National is broadcast all over the world and around 500 to 600 million
+                                    people watch it. However, though there are lots of horse racing fans, many people
+                                    think it’s <input autocomplete="off" data-answer="34" spellcheck="false" /> and
+                                    cruel to make the animals race and jump for people’s entertainment.<div
+                                        class="feedback" data-feedback="34"></div>
+                                </div>
+                                <div class="cloze-source">FAIR</div>
+                            </div>
+                        </div>
+                        <div class="exercise-tools"><span>Максимум: 6 баллов</span><button class="btn check-btn"
+                                data-check="lex2934">Проверить задание</button></div>
+                        <div class="score-box" data-result="lex2934" hidden=""></div>
+                    </div>
+                </section>
+                <section class="page task-page" data-page="writing"
+                    style="--accent:var(--terra);--accent-deep:var(--terra-deep)">
+                    <div class="section-title">
+                        <div class="section-kicker">Раздел 4</div>
+                        <h1>Письмо</h1>
+                        <p>Задание 35 · максимум 10 баллов</p>
+                    </div>
+                    <div class="panel" id="writing35">
+                        <h2>Задание 35</h2>
+                        <div class="mail-ui">
+                            <div class="mail-fields">
+                                <div><b>From:</b> Ann@mail.uk</div>
+                                <div><b>To:</b> Russian_friend@oge.ru</div>
+                                <div><b>Subject:</b> School clubs</div>
+                            </div>
+                            <div class="mail-body">
+                                <p>… Our teacher has announced that a Theatre Group is starting next month. I’m going to
+                                    join the club and see if I enjoy being on stage.</p>
+                                <p>... What do you do after your classes? What club in your school is the most
+                                    interesting, why do you think so? How long does it take you to do your homework?...
+                                </p>
+                            </div>
+                        </div>
+                        <div class="instruction" style="margin-top:17px">Write a message to Ann and answer her 3
+                            questions. Write 100–120 words. Remember the rules of email writing.</div><textarea
+                            class="textarea" id="writingText" placeholder="Ваш ответ"></textarea>
+                        <div class="exercise-tools"><span class="wordcount" id="wordCount">0 слов</span><span>Максимум:
+                                10 баллов</span></div>
+                        <details class="expert-score">
+                            <summary>Оценка эксперта</summary>
+                            <div class="expert-score-body"><label for="scoreWriting">Баллы за задание 35:</label><input
+                                    id="scoreWriting" max="10" min="0" step="1" type="number" /><small>0–10</small>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+                <section class="page task-page" data-page="speaking"
+                    style="--accent:var(--plum);--accent-deep:var(--plum-deep)">
+                    <div class="section-title">
+                        <div class="section-kicker">Раздел 5</div>
+                        <h1>Устная часть</h1>
+                        <p>Задания 1–3 · максимум 15 баллов</p>
+                    </div>
+                    <div class="panel" id="speak1">
+                        <h2>Task 1 · Reading aloud</h2>
+                        <div class="instruction">You have 1.5 minutes to read the text silently, and then be ready to
+                            read it aloud. You will not have more than 2 minutes for reading aloud.</div>
+                        <div class="timer-widget" data-timer="s1prep">
+                            <div class="timer-top">
+                                <div>
+                                    <div class="timer-readout">01:30</div>
+                                    <div class="timer-caption">Подготовка</div>
+                                </div>
+                                <div class="stack-sm"><button class="btn btn-outlined timer-start"
+                                        data-seconds="90">Старт</button><button class="btn btn-muted timer-reset"
+                                        data-seconds="90">Сбросить</button></div>
+                            </div>
+                        </div>
+                        <div class="aloud-text">
+                            <p>People have always wanted to discover new things and new worlds. We have built spaceships
+                                to go to other planets and are planning to visit other galaxies one day. Meanwhile, we
+                                know very little about our own planet. The oceans, which cover 70 percent of the planet,
+                                are an unknown world to us. The Pacific Ocean is the largest one. The lowest point on
+                                the Earth is also there. It is called Challenger Deep and it was discovered in 1875. The
+                                Pacific Ocean stretches from the Arctic Ocean to the coast of Antarctica, but most of
+                                its water is in the warm tropics, which makes it warm. A lot of fish and animals live in
+                                the Pacific Ocean. The place is still waiting for researchers to discover its secrets
+                                for us.</p>
+                        </div>
+                        <div class="timer-widget" data-timer="s1answer">
+                            <div class="timer-top">
+                                <div>
+                                    <div class="timer-readout">02:00</div>
+                                    <div class="timer-caption">Ответ</div>
+                                </div>
+                                <div class="stack-sm"><button class="btn btn-outlined timer-start"
+                                        data-seconds="120">Старт</button><button class="btn btn-muted timer-reset"
+                                        data-seconds="120">Сбросить</button></div>
+                            </div>
+                        </div>
+                        <div class="voice-recorder" data-recorder="speak1">
+                            <div class="voice-recorder-row">
+                                <div class="voice-recorder-status"><span class="rec-dot"></span>
+                                    <div><strong>Запись ответа</strong><span>Микрофон браузера или запись через
+                                            устройство</span></div>
+                                </div>
+                                <div class="stack-sm"><button class="btn rec-start">Начать запись</button><button
+                                        class="btn btn-muted rec-stop" disabled="">Остановить</button><label
+                                        class="btn btn-outlined recorder-fallback">Записать на устройстве<input
+                                            accept="audio/*" capture="" type="file" /></label></div>
+                            </div><audio class="student-recording-audio" controls="" hidden=""></audio>
+                            <div class="stack-sm" style="margin-top:10px"><a
+                                    class="btn btn-muted btn-small rec-download" hidden="">Скачать запись</a></div>
+                        </div>
+                        <details class="expert-score">
+                            <summary>Оценка эксперта</summary>
+                            <div class="expert-score-body"><label>Баллы за Task 1:</label><input
+                                    data-manual-score="speak1" max="2" min="0" step="1"
+                                    type="number" /><small>0–2</small></div>
+                        </details>
+                    </div>
+                    <div class="panel" id="speak2">
+                        <h2>Task 2 · Telephone survey</h2>
+                        <div class="instruction">You are going to take part in a telephone survey. You have to answer
+                            six questions. Give full answers to the questions. Remember that you have 40 seconds to
+                            answer each question.</div>
+                        <div class="audio-player"><strong>Аудио электронного ассистента</strong><audio controls=""
+                                controlslist="nodownload noplaybackrate" preload="metadata"
+                                src="assets/speaking.mp3"></audio></div>
+                        <div class="voice-recorder" data-recorder="speak2">
+                            <div class="voice-recorder-row">
+                                <div class="voice-recorder-status"><span class="rec-dot"></span>
+                                    <div><strong>Запись ответа</strong><span>Запустите запись перед началом аудио</span>
+                                    </div>
+                                </div>
+                                <div class="stack-sm"><button class="btn rec-start">Начать запись</button><button
+                                        class="btn btn-muted rec-stop" disabled="">Остановить</button><label
+                                        class="btn btn-outlined recorder-fallback">Записать на устройстве<input
+                                            accept="audio/*" capture="" type="file" /></label></div>
+                            </div><audio class="student-recording-audio" controls="" hidden=""></audio>
+                            <div class="stack-sm" style="margin-top:10px"><a
+                                    class="btn btn-muted btn-small rec-download" hidden="">Скачать запись</a></div>
+                        </div>
+                        <details class="expert-score">
+                            <summary>Оценка эксперта</summary>
+                            <div class="expert-score-body"><label>Баллы за Task 2:</label><input
+                                    data-manual-score="speak2" max="6" min="0" step="1"
+                                    type="number" /><small>0–6</small></div>
+                        </details>
+                    </div>
+                    <div class="panel" id="speak3">
+                        <h2>Task 3 · Monologue</h2>
+                        <div class="instruction">You are going to give a talk about your school. You will have to start
+                            in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences).</div>
+                        <p><strong>Remember to say:</strong></p>
+                        <ul class="monologue-prompts">
+                            <li><span class="prom-num">1</span><span>what your typical school day is like</span></li>
+                            <li><span class="prom-num">2</span><span>what your favourite subject is, and why</span></li>
+                            <li><span class="prom-num">3</span><span>what you like most about your school</span></li>
+                            <li><span class="prom-num">4</span><span>what your attitude to your school life is</span>
+                            </li>
+                        </ul>
+                        <p>You have to talk continuously.</p>
+                        <div class="timer-widget" data-timer="s3prep">
+                            <div class="timer-top">
+                                <div>
+                                    <div class="timer-readout">01:30</div>
+                                    <div class="timer-caption">Подготовка</div>
+                                </div>
+                                <div class="stack-sm"><button class="btn btn-outlined timer-start"
+                                        data-seconds="90">Старт</button><button class="btn btn-muted timer-reset"
+                                        data-seconds="90">Сбросить</button></div>
+                            </div>
+                        </div>
+                        <div class="timer-widget" data-timer="s3answer">
+                            <div class="timer-top">
+                                <div>
+                                    <div class="timer-readout">02:00</div>
+                                    <div class="timer-caption">Ответ</div>
+                                </div>
+                                <div class="stack-sm"><button class="btn btn-outlined timer-start"
+                                        data-seconds="120">Старт</button><button class="btn btn-muted timer-reset"
+                                        data-seconds="120">Сбросить</button></div>
+                            </div>
+                        </div>
+                        <div class="voice-recorder" data-recorder="speak3">
+                            <div class="voice-recorder-row">
+                                <div class="voice-recorder-status"><span class="rec-dot"></span>
+                                    <div><strong>Запись ответа</strong><span>Микрофон браузера или запись через
+                                            устройство</span></div>
+                                </div>
+                                <div class="stack-sm"><button class="btn rec-start">Начать запись</button><button
+                                        class="btn btn-muted rec-stop" disabled="">Остановить</button><label
+                                        class="btn btn-outlined recorder-fallback">Записать на устройстве<input
+                                            accept="audio/*" capture="" type="file" /></label></div>
+                            </div><audio class="student-recording-audio" controls="" hidden=""></audio>
+                            <div class="stack-sm" style="margin-top:10px"><a
+                                    class="btn btn-muted btn-small rec-download" hidden="">Скачать запись</a></div>
+                        </div>
+                        <details class="expert-score">
+                            <summary>Оценка эксперта</summary>
+                            <div class="expert-score-body"><label>Баллы за Task 3:</label><input
+                                    data-manual-score="speak3" max="7" min="0" step="1"
+                                    type="number" /><small>0–7</small></div>
+                        </details>
+                    </div>
+                </section>
+            </main>
+            <footer class="page-footer"><span><span>Полный вариант · Вариант 1</span>
+            </footer>
+        </div>
+    </div>
+    <div aria-live="polite" class="toast" id="toast" role="status"></div>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
